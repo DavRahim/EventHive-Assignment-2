@@ -2,9 +2,9 @@
 
 একটি ইভেন্ট ম্যানেজমেন্ট ও টিকিট বুকিং REST API। Organizer ইভেন্ট তৈরি ও পরিচালনা করতে পারে, আর Attendee ইভেন্ট দেখে টিকিট বুক বা ক্যানসেল করতে পারে।
 
-- **Live URL:**
-- **API Base URL:** ``
-- **Interview Video:**
+- **Live URL:** `https://event-hive-three-sigma.vercel.app/`
+- **API Base URL:** `https://event-hive-three-sigma.vercel.app`
+- **Interview Video:** `https://drive.google.com/drive/folders/15XMQpFmjnm6W2Dpr1CcvIbGG9q6IJfoW?usp=drive_link`
 
 ---
 
