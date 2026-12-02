@@ -113,71 +113,6 @@ type UpdatePayload = Partial<{
   price: number;
 }>;
 
-// const updateEventFromDB = async (
-//   id: string,
-//   body: UpdatePayload,
-//   user: { id: number; role: string },
-// ) => {
-//   const eventId = Number(id);
-//   if (!Number.isInteger(eventId) || eventId <= 0) {
-//     throw new Error("Invalid event id");
-//   }
-//   const { title, description, category, date, location, total_seats, price } =
-//     body;
-//   const hasAny = [
-//     title,
-//     description,
-//     category,
-//     date,
-//     location,
-//     total_seats,
-//     price,
-//   ].some((v) => v !== undefined);
-//   if (!hasAny) {
-//     throw new Error("At least one updatable field is required");
-//   }
-
-//   //   Search Event
-//   const eventResult = await pool.query(
-//     ` SELECT * FROM events WHERE id=$1
-//       `,
-//     [id],
-//   );
-//   if (eventResult.rowCount === 0) {
-//     throw new Error("Event not found");
-//   }
-//   //   Event owner search;
-//   if (eventResult.rows[0].organizer_id !== user.id) {
-//     throw new Error("You are not allowed to update this even");
-//   }
-// //
-
-//   const result = await pool.query(
-//     `UPDATE events SET
-//     title = COALESCE($1, title),
-//     description = COALESCE($2, description),
-//     category = COALESCE($3, category),
-//     date = COALESCE($4, date),
-//     location = COALESCE($5, location),
-//     total_seats = COALESCE($6, total_seats),
-//     price = COALESCE($7, price),
-//     updated_at = NOW()
-//     WHERE id=$5 RETURNING *
-//     `,
-
-//     [
-//       title ?? null,
-//       description ?? null,
-//       category ?? null,
-//       date ?? null,
-//       location ?? null,
-//       total_seats ?? null,
-//       price ?? null,
-//       id,
-//     ],
-//   );
-// };
-
 const updateEventFromDB = async (
   id: string,
   body: UpdatePayload,
@@ -216,7 +151,7 @@ const updateEventFromDB = async (
 
   try {
     await pool.query("BEGIN");
-    // Step 4: Find Event and Lock Row
+    //  Find Event and Lock Row
     const eventResult = await pool.query(
       `SELECT * FROM events WHERE id = $1 FOR UPDATE`,
       [eventId],
