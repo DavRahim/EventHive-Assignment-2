@@ -8,7 +8,7 @@ import { AppError } from "../utils/AppError";
 const authMiddleware = (...roles: Role[]) => {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      // Header
+      // Header authorization headers
       const header = req.headers.authorization;
       if (!header) {
         throw new AppError(401, "Unauthorized");
