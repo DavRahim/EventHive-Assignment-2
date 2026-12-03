@@ -26,6 +26,8 @@ app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/events", eventRouter);
 app.use("/api/v1/bookings", bookingRouter);
 
+// vercel error but email not found
+
 //Global Error Handler
 app.use(globalErrorHandler);
 export default app;
