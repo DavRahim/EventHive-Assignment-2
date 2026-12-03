@@ -158,7 +158,7 @@ const updateEventFromDB = async (
     );
 
     if (eventResult.rowCount === 0) {
-      throw new AppError(401, "Event not found");
+      throw new AppError(404, "Event not found");
     }
 
     const event = eventResult.rows[0];
