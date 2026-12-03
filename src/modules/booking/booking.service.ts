@@ -109,7 +109,7 @@ const cancelBookingIntroDB = async (
 
   await pool.query("BEGIN");
 
-  // ১. বুকিং খুঁজে লক করা
+  // Search Booking
   const bookingResult = await pool.query(
     `SELECT * FROM bookings WHERE id = $1 FOR UPDATE`,
     [bookingId],
@@ -119,17 +119,17 @@ const cancelBookingIntroDB = async (
   }
   const booking = bookingResult.rows[0];
 
-  // ২. মালিকানা
+  // Owner of booking
   if (booking.attendee_id !== user.id) {
     throw new AppError(403, "You are not allowed to cancel this booking");
   }
 
-  // ৩. আগেই ক্যানসেল?
+  // already cancel book
   if (booking.status === "cancelled") {
     throw new AppError(409, "Booking is already cancelled");
   }
 
-  // ৪. ইভেন্টের তারিখ
+  // search event date
   const eventResult = await pool.query(
     `SELECT id, date FROM events WHERE id = $1 FOR UPDATE`,
     [booking.event_id],
@@ -143,7 +143,7 @@ const cancelBookingIntroDB = async (
     );
   }
 
-  // ৫. স্ট্যাটাস আপডেট
+  // status update db
   const updated = await pool.query(
     `UPDATE bookings
        SET status = 'cancelled', updated_at = NOW()
@@ -152,7 +152,7 @@ const cancelBookingIntroDB = async (
     [bookingId],
   );
 
-  // সিট ফেরত
+  // back seats db
   await pool.query(
     `UPDATE events
        SET available_seats = available_seats + $1, updated_at = NOW()

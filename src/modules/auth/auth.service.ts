@@ -4,9 +4,6 @@ import { AppError } from "../../utils/AppError";
 import { passwordHelpers } from "../../utils/passwordHelpers";
 import type { IUser } from "./auth.interface";
 import jwt, { type SignOptions } from "jsonwebtoken";
-const options: SignOptions = {
-  expiresIn: "7d",
-};
 
 const ALLOWED_ROLES = ["attendee", "organizer"] as const;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
